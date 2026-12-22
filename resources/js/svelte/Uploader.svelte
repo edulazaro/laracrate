@@ -157,6 +157,9 @@
                 {#if !deferred}
                     <button type="button" onclick={() => input.click()} class="laracrate-button laracrate-uploader__replace">{labels.replace}</button>
                 {/if}
+                {#if existing.url}
+                    <a href={existing.url} target="_blank" rel="noreferrer" class="laracrate-icon-button" title={labels.view}><Icon name="eye" /></a>
+                {/if}
                 {#if removable}
                     <button type="button" onclick={remove} disabled={place.removing} title={labels.delete_short} class="laracrate-icon-button is-danger"><Icon name="trash" /></button>
                 {/if}

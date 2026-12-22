@@ -83,6 +83,9 @@ describe.each(Object.keys(frameworks))('the %s Uploader', (name) => {
         expect(container.querySelector('.laracrate-meta').textContent).toBe('4 KB · processing');
         expect(container.querySelector('.laracrate-uploader__replace').textContent).toBe('Replace');
 
+        const view = container.querySelector('a.laracrate-icon-button');
+        expect([view.getAttribute('href'), view.getAttribute('title')]).toEqual([avatar.url, 'View']);
+
         fireEvent.click(container.querySelector('.laracrate-icon-button.is-danger'));
         await settle();
         expect(window.confirm).toHaveBeenCalled();

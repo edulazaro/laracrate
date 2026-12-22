@@ -2644,6 +2644,8 @@ The card uploader accepts:
 | `rounded` | string | `null` | Rounds the preview (an avatar in a circle with `full`): `none`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `full` |
 | `deferred` | bool | `false` | Preview the file, then `submit()` to persist or `cancel()` to discard |
 
+The current file has a view button: it opens in the viewer when the page includes `laracrate::viewer` (images, audio and video, see "The viewer"), and in a new tab otherwise.
+
 Every component also takes the appearance props of "Themes and customising" (`theme`, `rounded`, `bordered`, `shadow`, `size`, `class`, `style`) and `upload-mode` (`presign` or `grant`, see "Upload modes, grants and the upload tray").
 
 The dropzones share `model`, `collection` and `deferred`, plus their own props. Common ones: `contextKey` (an opaque identifier echoed back in the `laracrate-file-uploaded` event so you can route a file when several widgets share a page), `folderId` (target folder, see the "Folders" section), `persistQueue`, `maxFiles`, and `hideActions` (a deferred one without its own buttons, started by a `laracrate-start-batch` event). `laracrate-dropzone` adds slot support (`slots`, `slotOptions`, `slotLabel`, `slotPlaceholder`, `slotOptional`, `selectedSlotId`), a `creator` override (`creator`, or `creatorType` plus `creatorId`), and a `layout` of `grid` or `list`. `laracrate-dropzone-single` adds `hideExisting`. See the "File slots" section for slot semantics.

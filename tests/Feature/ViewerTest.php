@@ -10,6 +10,7 @@ use EduLazaro\Laracrate\Tests\Support\HasFilesTestModel;
 use EduLazaro\Laracrate\Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Illuminate\Support\ViewErrorBag;
 
 /**
  * The viewer endpoint (laracrate::viewer): what an image, audio or video shows, with a
@@ -45,6 +46,29 @@ class ViewerTest extends TestCase
             'fileable_type' => 'test_owner',
             'fileable_id'   => $this->owner->id,
         ], $attrs));
+    }
+
+    /** The uploader's view, with the data the component gives it: Livewire is not booted here. */
+    private function uploader(File $file): string
+    {
+        return view('laracrate::uploader', [
+            'errors' => new ViewErrorBag(), 'file' => $file, 'previewUrl' => null, 'pendingPreviewUrl' => null,
+            'state' => 'completed', 'deferred' => false, 'layout' => 'row', 'acceptAttr' => '*/*', 'maxSizeKb' => 1024,
+            'pollMs' => 1500, 'appearance' => ['theme' => null, 'classes' => '', 'style' => ''],
+        ])->render();
+    }
+
+    public function test_the_uploader_opens_an_image_in_the_viewer_and_a_document_in_a_new_tab(): void
+    {
+        $image = $this->file(FileType::IMAGE, 'image/jpeg');
+        $html = $this->uploader($image);
+        $this->assertStringContainsString('href="' . e($image->url()) . '" target="_blank"', $html);
+        $this->assertStringContainsString('data-laracrate-view="' . $image->slug . '"', $html);
+
+        $document = $this->file(FileType::DOCUMENT, 'application/pdf');
+        $html = $this->uploader($document);
+        $this->assertStringContainsString('href="' . e($document->url()) . '" target="_blank"', $html);
+        $this->assertStringNotContainsString('data-laracrate-view', $html);
     }
 
     public function test_an_image_shows_its_display_variant(): void

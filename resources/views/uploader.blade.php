@@ -74,6 +74,12 @@
                 @unless ($deferred)
                     <button type="button" @click="$refs.input.click()" class="laracrate-button laracrate-uploader__replace">{{ __('laracrate::uploader.replace') }}</button>
                 @endunless
+                {{-- In the viewer when the page has it and it shows this type, in a new tab otherwise. --}}
+                @if ($viewUrl = $file->url())
+                    <a href="{{ $viewUrl }}" target="_blank"
+                        @if (in_array($file->type?->value, \EduLazaro\Laracrate\Http\Controllers\ViewerController::TYPES, true)) data-laracrate-view="{{ $file->slug }}" @endif
+                        title="{{ __('laracrate::uploader.view') }}" class="laracrate-icon-button">@include('laracrate::partials.icon', ['icon' => 'eye'])</a>
+                @endif
                 <button type="button" wire:click="delete" wire:confirm="{{ __('laracrate::uploader.delete_confirm') }}"
                     title="{{ __('laracrate::uploader.delete_short') }}" class="laracrate-icon-button is-danger">@include('laracrate::partials.icon', ['icon' => 'trash'])</button>
             </div>

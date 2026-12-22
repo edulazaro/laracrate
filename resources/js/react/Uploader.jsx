@@ -127,6 +127,9 @@ const Uploader = forwardRef(function Uploader(props, ref) {
                         {!deferred && (
                             <button type="button" onClick={pick} className="laracrate-button laracrate-uploader__replace">{labels.replace}</button>
                         )}
+                        {existing.url && (
+                            <a href={existing.url} target="_blank" rel="noreferrer" className="laracrate-icon-button" title={labels.view}><Icon name="eye" /></a>
+                        )}
                         {removable && (
                             <button type="button" onClick={remove} disabled={place.removing} title={labels.delete_short} className="laracrate-icon-button is-danger"><Icon name="trash" /></button>
                         )}
